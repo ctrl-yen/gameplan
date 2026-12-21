@@ -19,5 +19,6 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
-
-//test
+Route::get('/hallo', function (){
+    return 'Welkome bij Gameplan!';
+});
