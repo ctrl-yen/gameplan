@@ -22,3 +22,5 @@ require __DIR__.'/auth.php';
 Route::get('/hallo', function (){
     return 'Welkome bij Gameplan!';
 });
+
+//test
