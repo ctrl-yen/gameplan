@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+Use App\Http\Controllers\EventController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -22,3 +23,9 @@ require __DIR__.'/auth.php';
 Route::get('/hallo', function (){
     return 'Welkome bij Gameplan!';
 });
+
+Route::get('/contact', function (){
+    return 'Dit is contact';
+});
+
+Route::get('/events', [EventController::class, 'index']);
