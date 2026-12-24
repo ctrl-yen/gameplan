@@ -5,6 +5,8 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Category;
+use App\Models\Event;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +17,21 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
+        $user = User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
+        ]);
+
+        $sport = Category::create(['name' => 'Sport']);
+        $games = Category::create(['name' => 'Games']);
+
+        Event::create([
+            'user_id' => $user->id,
+            'category_id' => $sport->id,
+            'title' => 'Voetballen in het park',
+            'description' => 'Samen een potje voetballen.',
+            'city' => 'rotterdam',
+            'starts_at' => '2027-01-15 14:00',
         ]);
     }
 }
