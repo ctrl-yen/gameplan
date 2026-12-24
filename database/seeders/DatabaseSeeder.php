@@ -33,5 +33,14 @@ class DatabaseSeeder extends Seeder
             'city' => 'rotterdam',
             'starts_at' => '2027-01-15 14:00',
         ]);
+
+        Event::create([
+            'user_id' => $user->id,
+            'category_id' => $sport->id,
+            'title' => 'Nieuwjaar Pilates',
+            'description' => 'Pilates sessie door Lia',
+            'city' => 'Delft',
+            'starts_at' => '2027-01-01 10:00',
+        ]);
     }
 }

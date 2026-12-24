@@ -1,4 +1,7 @@
 <h1>Events</h1>
-<p>Hier komen de events van Gameplan.</p>
 
-<p>Events in {{ $city }}</p>
+@foreach ($events as $event)
+    <h2>{{ $event->title }}</h2>
+    <p>{{ $event->descripton }}</p>
+    <p>{{ $event->city }}, {{ $event->starts_at }}</p>
+@endforeach
