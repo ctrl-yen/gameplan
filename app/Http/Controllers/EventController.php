@@ -8,6 +8,8 @@ class EventController extends Controller
 {
     public function index()
     {
-        return view('events.index');
+        $city = 'Delft';
+
+        return view('events.index', ['city' => $city]);
     }
 }
