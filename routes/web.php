@@ -29,3 +29,5 @@ Route::get('/contact', function (){
 });
 
 Route::get('/events', [EventController::class, 'index']);
+
+Route::get('/events/create', [EventController::class, 'create'])->middleware('auth');
