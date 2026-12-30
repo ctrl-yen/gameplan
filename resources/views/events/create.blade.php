@@ -1,5 +1,9 @@
 <h1>Nieuw event</h1>
 
+@foreach($errors->all() as $error)
+    <p>{{ $error }}</p>
+@endforeach
+
 <form action="/events" method="POST">
     @csrf
 
