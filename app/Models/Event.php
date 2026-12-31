@@ -8,6 +8,7 @@ class Event extends Model
 {
     public function category()
     {
+        //one to many relatie
         return $this->belongsTo(Category::class);
     }
 

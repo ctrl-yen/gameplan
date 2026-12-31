@@ -8,6 +8,7 @@ use App\Models\Category;
 
 class EventController extends Controller
 {
+    //laat alle events uit de database zien op de page
     public function index()
     {
         $events = Event::all();
@@ -15,6 +16,7 @@ class EventController extends Controller
         return view('events.index', ['events' => $events]);
     }
 
+    //maakt een event aan
     public function create()
     {
         $categories = Category::all();
@@ -22,8 +24,10 @@ class EventController extends Controller
         return view('events.create', ['categories' => $categories]);
     }
 
+    //slaat een ingevoerde event op in de database
     public function store(Request $request)
     {
+        //valideren of alles goed is ingevuld
         $data = $request->validate([
             'title' => 'required|max:255',
             'description' => 'required',
@@ -32,6 +36,7 @@ class EventController extends Controller
             'category_id' => 'required|exists:categories,id',
         ]);
 
+        //opslaan, dit is de query
         $event = new Event();
         $event->user_id = $request->user()->id;
         $event->title = $data['title'];
@@ -45,8 +50,10 @@ class EventController extends Controller
         return redirect('/events');
     }
 
+    //verwijdert een event
     public function destroy(Request $request, Event $event)
     {
+        //als de user id dat de event heeft aangemaakt niet juist is wordt hij teruggestuurd
         if ($event->user_id !== $request->user()->id) {
             abort(403);
         }

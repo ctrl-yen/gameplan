@@ -8,6 +8,7 @@ class Category extends Model
 {
     public function events()
     {
+        //one to many relatie, een categorie heeft meerdere events
         return $this->hasMany(Event::class);
     }
 }

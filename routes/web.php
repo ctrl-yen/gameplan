@@ -20,18 +20,24 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
+//de route naar de homepage
 Route::get('/hallo', function (){
     return 'Welkome bij Gameplan!';
 });
 
+//route naar contact
 Route::get('/contact', function (){
     return 'Dit is contact';
 });
 
+//route naar de pagina voor events
 Route::get('/events', [EventController::class, 'index']);
 
+//route naar de pagina om een event aan te maken
 Route::get('/events/create', [EventController::class, 'create'])->middleware('auth');
 
+//route dat instructies geeft voor het opslaan van een event
 Route::post('/events', [EventController::class, 'store'])->middleware('auth');
 
+//route dat instructies geeft voor het verwijderen van een event
 Route::delete('/events/{event}', [EventController::class, 'destroy'])->middleware('auth');
