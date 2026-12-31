@@ -102,4 +102,19 @@ class EventController extends Controller
 
         return redirect('/events');
     }
+
+    //voor het joinen in een event
+    public function join(Request $request, Event $event)
+    {
+        $event->users()->syncWithoutDetaching([$request->user()->id]);
+
+        return redirect('/events');
+    }
+
+    //voor het afmelden voor een event
+    public function  leave(Request $request, Event $event)
+    {
+        $event->users()->detach($request->user()->id);
+        return redirect('/events');
+    }
 }

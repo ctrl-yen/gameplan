@@ -47,3 +47,7 @@ Route::get('/events/{event}/edit', [EventController::class, 'edit'])->middleware
 
 //route dat instructies geeft om een event up te daten
 Route::put('/events/{event}', [EventController::class, 'update'])->middleware('auth');
+
+Route::post('/events/{event}/join', [EventController::class, 'join'])->middleware('auth');
+
+Route::delete('/events/{event}/join', [EventController::class, 'leave'])->middleware('auth');

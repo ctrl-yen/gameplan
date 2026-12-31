@@ -6,6 +6,7 @@
 - Events verwijderen, alleen door de maker
 - Event wijzigen, alleen door de maker
 - Getest met een tweede account
+- Aanmelden en afmelden voor events
 
 ## 30-12-2026
 - Formulier om een event aan te maken
