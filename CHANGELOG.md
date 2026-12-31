@@ -1,7 +1,18 @@
 # Changelog
 
+## 31-12-2026
+- Event opslaan met validatie
+- Comments toegevoegd
+- Events verwijderen, alleen door de maker
+- Event wijzigen, alleen door de maker
+- Getest met een tweede account
+
+## 30-12-2026
+- Formulier om een event aan te maken
+
 ## 29-12-2026
 - Bug in beschrijving opgelost (typefout in kolomnaam)
+- Relatie tussen events en categories
 - 
 
 ## 24-12-2026
@@ -9,6 +20,7 @@
 - Tabellen categories en events gemaakt
 - Testdata toegevoegd met een seeder
 - Events uit de database tonen
+- Data doorgeven van controller naar view
 
 ## 22-12-2026
 - Events pagina met controller en view
