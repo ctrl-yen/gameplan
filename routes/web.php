@@ -33,3 +33,5 @@ Route::get('/events', [EventController::class, 'index']);
 Route::get('/events/create', [EventController::class, 'create'])->middleware('auth');
 
 Route::post('/events', [EventController::class, 'store'])->middleware('auth');
+
+Route::delete('/events/{event}', [EventController::class, 'destroy'])->middleware('auth');

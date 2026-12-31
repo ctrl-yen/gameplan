@@ -44,4 +44,15 @@ class EventController extends Controller
 
         return redirect('/events');
     }
+
+    public function destroy(Request $request, Event $event)
+    {
+        if ($event->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
+        $event->delete();
+
+        return redirect('/events');
+    }
 }
