@@ -12,4 +12,10 @@ class Event extends Model
         return $this->belongsTo(Category::class);
     }
 
+    //many to many relatie, gebruikers die de event willen bijwonen
+    public function users()
+    {
+        return $this->belongsToMany(User::class);
+    }
+
 }

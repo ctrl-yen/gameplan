@@ -29,4 +29,10 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    //many to many relatie, events die de gebruiker heeft bijgewoond
+    public function joinedEvents()
+    {
+        return $this->belongsToMany(Event::class);
+    }
 }
