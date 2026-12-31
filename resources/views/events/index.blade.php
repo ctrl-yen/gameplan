@@ -9,10 +9,11 @@
 
 {{--als de user na auth gecheckt wordt is dit de knop gelinkt aan de functie--}}
     @if ($event->user_id === auth()->id())
+        <a href="/events/{{ $event->id }}/edit">Wijzigen</a>
         <form action="/events/{{ $event->id }}" method="POST">
-        @csrf
-        @method('DELETE')
-        <button type="submit">Verwijderen</button>
+            @csrf
+            @method('DELETE')
+            <button type="submit">Verwijderen</button>
         </form>
     @endif
 @endforeach

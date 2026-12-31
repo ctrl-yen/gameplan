@@ -41,3 +41,9 @@ Route::post('/events', [EventController::class, 'store'])->middleware('auth');
 
 //route dat instructies geeft voor het verwijderen van een event
 Route::delete('/events/{event}', [EventController::class, 'destroy'])->middleware('auth');
+
+//route naar de pagina om een event te editten
+Route::get('/events/{event}/edit', [EventController::class, 'edit'])->middleware('auth');
+
+//route dat instructies geeft om een event up te daten
+Route::put('/events/{event}', [EventController::class, 'update'])->middleware('auth');

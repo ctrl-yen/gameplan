@@ -62,4 +62,44 @@ class EventController extends Controller
 
         return redirect('/events');
     }
+
+    //updaten event
+    public function edit(Request $request, Event $event)
+    {
+        if ($event->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
+        $categories = Category::all();
+
+        return view('events.edit', ['event' => $event, 'categories' => $categories]);
+    }
+
+    public function update(Request $request, Event $event)
+    {
+        //check of het de juiste user is (authorizing)
+        if ($event->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
+        //valideren of alles goed is ingevuld
+        $data = $request->validate([
+            'title' => 'required|max:255',
+            'description' => 'required',
+            'city' => 'required|max:255',
+            'starts_at' => 'required|date|after:now',
+            'category_id' => 'required|exists:categories,id',
+        ]);
+
+        //veranderingen opslaan, dit is de query
+        $event->title = $data['title'];
+        $event->description = $data['description'];
+        $event->city = $data['city'];
+        $event->starts_at = $data['starts_at'];
+        $event->category_id = $data['category_id'];
+
+        $event->save();
+
+        return redirect('/events');
+    }
 }
