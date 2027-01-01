@@ -22,6 +22,17 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
+        User::factory()->create([
+            'name' => 'Lisa',
+            'email' => 'lisa@example.com',
+        ]);
+
+        User::factory()->create([
+            'name' => 'Admin',
+            'email' => 'admin@example.com',
+            'role' => 'admin',
+        ]);
+
         $sport = Category::create(['name' => 'Sport']);
         $games = Category::create(['name' => 'Games']);
 
@@ -41,6 +52,15 @@ class DatabaseSeeder extends Seeder
             'description' => 'Pilates sessie door Lia',
             'city' => 'Delft',
             'starts_at' => '2027-01-01 10:00',
+        ]);
+
+        Event::create([
+            'user_id' => $user->id,
+            'category_id' => $games->id,
+            'title' => 'Catan spel',
+            'description' => 'Catan spelen voor fans',
+            'city' => 'Den haag',
+            'starts_at' => '2027-01-11 10:00',
         ]);
     }
 }
