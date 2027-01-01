@@ -1,5 +1,11 @@
 # Changelog
 
+## 01-01-2027
+- Pas een event aanmaken na 3 aanmeldingen
+- Rollen gebruiker en admin toegevoegd
+- Admin kan events aan en uit zetten
+- Uitlogknop toegevoegd
+
 ## 31-12-2026
 - Event opslaan met validatie
 - Comments toegevoegd
