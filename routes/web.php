@@ -53,6 +53,7 @@ Route::post('/events/{event}/join', [EventController::class, 'join'])->middlewar
 
 Route::delete('/events/{event}/join', [EventController::class, 'leave'])->middleware('auth');
 
+//2 checks of de gebruiker ingelogd is en een admin is
 Route::middleware(['auth', 'can:admin'])->group(function () {
     Route::get('/admin/events', [AdminController::class, 'index']);
     Route::post('/admin/events/{event}/toggle', [AdminController::class, 'toggle']);

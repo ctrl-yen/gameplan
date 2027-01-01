@@ -21,6 +21,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        //dit checkt of de gebruiker admin is
         Gate::define('admin', function (User $user) {
             return $user->role === 'admin';
         });
