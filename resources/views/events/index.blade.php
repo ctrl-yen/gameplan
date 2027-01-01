@@ -22,6 +22,26 @@
     <a href="/admin/events">Admin</a>
 @endcan
 
+<form action="/events" method="GET">
+    <input type="text" name="search" placeholder="Zoeken..." value="{{ request('search') }}">
+
+    <select name="category">
+        <option value="">Alle categorieën</option>
+        @foreach ($categories as $category)
+            <option value="{{ $category->id }}" @selected(request('category') == $category->id)>{{ $category->name }}</option>
+        @endforeach
+    </select>
+
+    <select name="city">
+        <option value="">Alle steden</option>
+        @foreach($cities as $city)
+            <option value="{{ $city }}" @selected(request('city') == $city)>{{ $city }}</option>
+        @endforeach
+    </select>
+
+    <button type="submit">Zoeken</button>
+</form>
+
 {{--voor elk event dat in de database staat--}}
 @foreach ($events as $event)
     <h2>{{ $event->title }}</h2>

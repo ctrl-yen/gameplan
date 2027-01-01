@@ -41,7 +41,7 @@ class DatabaseSeeder extends Seeder
             'category_id' => $sport->id,
             'title' => 'Voetballen in het park',
             'description' => 'Samen een potje voetballen.',
-            'city' => 'rotterdam',
+            'city' => 'Rotterdam',
             'starts_at' => '2027-01-15 14:00',
         ]);
 

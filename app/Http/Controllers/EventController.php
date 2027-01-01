@@ -9,11 +9,32 @@ use App\Models\Category;
 class EventController extends Controller
 {
     //laat alle events uit de database zien op de page
-    public function index()
+    public function index(Request $request)
     {
-        $events = Event::where('is_active', true)->get();
+        $query = Event::where('is_active', true);
 
-        return view('events.index', ['events' => $events]);
+        if ($request->filled('search')) {
+           $search = $request->search;
+
+           $query->where(function ($q) use ($search) {
+               $q->where('title', 'like', '%' . $search . '%')
+                   ->orWhere('description', 'like', '%' . $search . '%');
+           });
+        }
+
+        if ($request->filled('category')) {
+            $query->where('category_id', $request->category);
+        }
+
+        if ($request->filled('city')) {
+            $query->where('city', $request->city);
+        }
+
+        $events = $query->get();
+        $categories = Category::all();
+        $cities = Event::where('is_active', true)->distinct()->orderBy('city')->pluck('city');
+
+        return view('events.index', ['events' => $events, 'categories' => $categories, 'cities' => $cities]);
     }
 
     //maakt een event aan
