@@ -17,8 +17,14 @@ class EventController extends Controller
     }
 
     //maakt een event aan
-    public function create()
+    public function create(Request $request)
     {
+        $joined = $request->user()->joinedEvents()->count();
+
+        if ($joined < 3) {
+            return redirect('/events')->with('error', 'Meld je eerst aan voor 3 events. Je hebt er nu ' . $joined . '.');
+        }
+
         $categories = Category::all();
 
         return view('events.create', ['categories' => $categories]);
@@ -27,6 +33,12 @@ class EventController extends Controller
     //slaat een ingevoerde event op in de database
     public function store(Request $request)
     {
+        $joined = $request->user()->joinedEvents()->count();
+
+        if ($joined < 3) {
+            return redirect('/events')->with('error', 'Meld je eerst aan voor 3 events. Je hebt er nu ' . $joined . '.');
+        }
+
         //valideren of alles goed is ingevuld
         $data = $request->validate([
             'title' => 'required|max:255',
