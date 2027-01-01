@@ -11,7 +11,7 @@ class EventController extends Controller
     //laat alle events uit de database zien op de page
     public function index()
     {
-        $events = Event::all();
+        $events = Event::where('is_active', true)->get();
 
         return view('events.index', ['events' => $events]);
     }

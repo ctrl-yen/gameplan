@@ -18,6 +18,10 @@
     <a href="/events/create">Nieuw event</a>
 @endauth
 
+@can('admin')
+    <a href="/admin/events">Admin</a>
+@endcan
+
 {{--voor elk event dat in de database staat--}}
 @foreach ($events as $event)
     <h2>{{ $event->title }}</h2>

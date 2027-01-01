@@ -2,7 +2,8 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-Use App\Http\Controllers\EventController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\AdminController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -51,3 +52,8 @@ Route::put('/events/{event}', [EventController::class, 'update'])->middleware('a
 Route::post('/events/{event}/join', [EventController::class, 'join'])->middleware('auth');
 
 Route::delete('/events/{event}/join', [EventController::class, 'leave'])->middleware('auth');
+
+Route::middleware(['auth', 'can:admin'])->group(function () {
+    Route::get('/admin/events', [AdminController::class, 'index']);
+    Route::post('/admin/events/{event}/toggle', [AdminController::class, 'toggle']);
+});
